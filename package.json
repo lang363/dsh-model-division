@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-division",
-  "version": "0.2.5",
-  "description": "模型分工（省钱版）：贵模型定标准、便宜模型执行；价格自动接入 dsh-cost-meter 目录。 Cost-first model division: premium sets the bar, cheap does the work, with prices synced from dsh-cost-meter.",
+  "version": "0.3.0",
+  "description": "模型分工（省钱版）：贵模型定标准、便宜模型执行；价格接入 dsh-cost-meter，账单接宿主 tokenMeter。 Cost-first model division with metered token usage from the host.",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -24,7 +24,7 @@
     }
   },
   "scripts": { "test": "node --test lib/test/*.test.js" },
-  "keywords": ["deepseek", "dsh", "dshm", "dsh-plugin", "model", "subagent", "model-division", "cost", "pricing"],
+  "keywords": ["deepseek", "dsh", "dshm", "dsh-plugin", "model", "subagent", "model-division", "cost", "pricing", "tokenmeter"],
   "license": "MIT",
   "engines": { "node": ">=22", "dsh": "0.2.3-alpha.3" }
 }
