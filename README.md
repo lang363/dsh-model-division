@@ -26,6 +26,15 @@ pnpm add github.com/lang363/dsh-model-division
 
 输入框上方**工具行左侧**有一个小图标（与模型选择同一行）。点它打开居中的「模型分工」弹窗。
 
+## 分工怎么真正生效
+
+1. 在面板里把 **规划 / 执行 / 审查** 三个角色都绑上 provider/model（只选档位不算，还要选具体模型）。
+2. 插件注册 `model_roles` / `cost_report` 两个工具，并向系统提示注入分工说明。
+3. 之后你说「按分工跑 X」或直接给任务，agent 会先读 `model_roles`，再按角色用 `subagent` 的 provider/model 派活。
+4. 没配模型时不会分工，仍按普通单模型处理。
+
+> 0.2.3 及更早版本的工具缺少 `output` 定义，注册会被宿主拒绝，所以对话里“不生效”。0.2.4 已修复。
+
 ## 价格来源优先级
 
 选好 provider/model 后，插件按以下顺序查价：
@@ -37,7 +46,7 @@ pnpm add github.com/lang363/dsh-model-division
 
 档位卡片会显示来源与币种（`成本插件目录 / 本地规则 / 手动 / 未识别`）。
 
-需要改路径或币种时，可在 `settings.json` 里加：
+需要在 `settings.json` 里改路径时：
 
 ```json
 { "pricing": { "catalogPath": "/custom/path/provider-pricing.json", "currency": "USD" } }
@@ -63,7 +72,7 @@ pnpm add github.com/lang363/dsh-model-division
 
 ## 已知限制
 
-- 价格目录来自 dsh-cost-meter 的公开快照，不含其运行时峰谷/订阅折扣；如需更精细，请手动定价。
+- 价格来自 dsh-cost-meter 的公开快照；目录未覆盖的模型会标「未识别」，请手动填。
 - 本版仍未做「硬预算」（超了强制停），超预算靠策略约束，v0.3.0 再评估。
 - 设备内存较小，按分工并行跑子智能体建议 ≤3 且优先串行。
 - 插件已在真机安装并挂载；如界面或工具报错，请附宿主日志。
