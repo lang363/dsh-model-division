@@ -29,8 +29,8 @@ pnpm add github.com/lang363/dsh-model-division
 ## 分工怎么真正生效
 
 1. 在面板里把 **规划 / 执行 / 审查** 三个角色都绑上 provider/model（只选档位不算，还要选具体模型）。
-2. 插件注册 `model_roles` / `cost_report` 两个工具，并向系统提示注入分工说明。
-3. 之后你说「按分工跑 X」或直接给任务，agent 会先读 `model_roles`，再按角色用 `subagent` 的 provider/model 派活。
+2. 插件注册 `model_roles` / `cost_report` / `record_usage` 工具，并向系统提示注入分工说明。
+3. 之后你说「按分工跑 X」或直接给任务，agent 会先读 `model_roles`，再按角色用 `subagent` 的 provider/model 派活，并在每次角色任务完成后调用 `record_usage` 记账。
 4. 没配模型时不会分工，仍按普通单模型处理。
 
 > 0.2.3 及更早版本的工具缺少 `output` 定义，注册会被宿主拒绝，所以对话里“不生效”。0.2.4 已修复。
@@ -68,7 +68,7 @@ pnpm add github.com/lang363/dsh-model-division
 - **未识别 ≠ 免费**：未识别时单价为 0 只是占位，报表会提示「未定价」。
 - **升级只在失败时**：测试/类型失败、重复报错、无进展；每任务默认最多 1 次。
 - **先回滚再升级**：失败时回到干净快照，避免半脏状态叠加错误。
-- 账单来源优先宿主 `tokenMeter` 的实际用量；拿不到时标注「估算」。
+- 账单由 `record_usage` 记录；token 数由 agent 从子智能体回报，拿不到时标注「估算」。
 
 ## 已知限制
 
