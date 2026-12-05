@@ -6,7 +6,7 @@
 
 - 给角色绑定**档位**（cheap / premium），而不是写死某个模型。
 - 三档模式：省钱 / 平衡 / 质量优先。
-- **价格自动识别**：选好模型后按规则自动回填单价，并标记来源（自动 / 手动 / 未识别）。
+- **价格自动识别**：优先读 dsh-cost-meter 价格目录，其次本地规则，并标记来源。
 - 成本账单：每次调用的 token × 单价 = ¥，并对比「全程用贵模型」省了多少。
 - 省钱策略：单干优先、摘要交接、工具白名单、失败才升级。
 
@@ -26,23 +26,22 @@ pnpm add github.com/lang363/dsh-model-division
 
 输入框上方**工具行左侧**有一个小图标（与模型选择同一行）。点它打开居中的「模型分工」弹窗。
 
-## 价格自动识别的规则
+## 价格来源优先级
 
-选好 provider/model 后，插件会按规则表自动回填单价：
+选好 provider/model 后，插件按以下顺序查价：
 
-| 来源 | 含义 |
-|---|---|
-| **自动识别** | 命中规则，单价已回填（例如本机 `codearts` provider 按免费计 0） |
-| **手动** | 你改过单价，或关闭了「自动识别价格」 |
-| **未识别** | 没有匹配规则，**不会瞎猜**；请手动填，否则报表金额按 0 计并提示未定价 |
+1. **手动**：你改过单价（或关掉自动识别）→ 用你的值。
+2. **dsh-cost-meter 目录（实时）**：读取它自带的 `docs/provider-pricing.json`（170+ 模型，USD/1M）。每次读取按文件 mtime 刷新，cost-meter 升级后价格自动跟着变。
+3. **本地规则**：默认覆盖确定免费/本地的 provider（codearts、ollama、lmstudio、localhost）。
+4. **未识别**：明确提示手动填，**不把未知当免费**。
 
-默认规则只覆盖**确定免费/本地**的 provider（codearts、ollama、lmstudio、localhost）。付费模型的公开价格差异大且会变，插件不内置猜测值；需要时在 `settings.json` 的 `pricing.rules` 里加一条：
+档位卡片会显示来源与币种（`成本插件目录 / 本地规则 / 手动 / 未识别`）。
+
+需要改路径或币种时，可在 `settings.json` 里加：
 
 ```json
-{ "match": "your-provider-or-model-substring", "priceIn": 0.5, "priceOut": 2, "note": "来源说明" }
+{ "pricing": { "catalogPath": "/custom/path/provider-pricing.json", "currency": "USD" } }
 ```
-
-`match` 是对 `provider/model` 做不区分大小写的包含匹配。
 
 ## 使用
 
@@ -64,7 +63,7 @@ pnpm add github.com/lang363/dsh-model-division
 
 ## 已知限制
 
-- 自动识别依赖本地规则表，不联网抓取第三方价格；付费模型需自行补规则或手填。
+- 价格目录来自 dsh-cost-meter 的公开快照，不含其运行时峰谷/订阅折扣；如需更精细，请手动定价。
 - 本版仍未做「硬预算」（超了强制停），超预算靠策略约束，v0.3.0 再评估。
 - 设备内存较小，按分工并行跑子智能体建议 ≤3 且优先串行。
-- 插件尚未在真机端到端挂载验证；如界面或工具报错，请附宿主日志。
+- 插件已在真机安装并挂载；如界面或工具报错，请附宿主日志。
