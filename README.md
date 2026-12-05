@@ -21,10 +21,14 @@ pnpm add github.com/lang363/dsh-model-division
 
 或在「设置 → 插件 → 安装插件」填入 `github.com/lang363/dsh-model-division`，**重启 DSHM 应用**后生效。
 
+## 入口
+
+输入框上方**工具行左侧**有一个小图标（与模型选择同一行）。点它打开居中的「模型分工」弹窗，不再是撑在对话框上方的长条。
+
 ## 使用
 
 1. 先在「设置 → 模型」配置至少两个模型（一个便宜、一个贵）。
-2. 打开聊天输入框旁的「模型分工」面板：
+2. 点工具行图标打开面板：
    - **档位**：填 cheap / premium 的 provider、model、单价（每百万 token）。
    - **模式**：选省钱 / 平衡 / 质量优先。
    - **角色**：调 planner / executor / reviewer 的档位、maxTokens。
