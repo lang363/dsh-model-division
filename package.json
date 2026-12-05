@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-division",
-  "version": "0.2.1",
-  "description": "模型分工（省钱版）：贵模型定标准、便宜模型执行，含档位、预算与成本账单。 Cost-first model division: premium sets the bar, cheap does the work, with tiers, budgets and cost reports.",
+  "version": "0.2.2",
+  "description": "模型分工（省钱版）：贵模型定标准、便宜模型执行，含档位、价格自动识别、预算与成本账单。 Cost-first model division: premium sets the bar, cheap does the work, with tiers, auto pricing, budgets and cost reports.",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -24,7 +24,7 @@
     }
   },
   "scripts": { "test": "node --test lib/test/*.test.js" },
-  "keywords": ["deepseek", "dsh", "dshm", "dsh-plugin", "model", "subagent", "model-division", "cost"],
+  "keywords": ["deepseek", "dsh", "dshm", "dsh-plugin", "model", "subagent", "model-division", "cost", "pricing"],
   "license": "MIT",
   "engines": { "node": ">=22", "dsh": "0.2.3-alpha.3" }
 }
