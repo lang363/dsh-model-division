@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-division",
-  "version": "0.8.0",
-  "description": "模型分工省钱版：每轮消息下方显示省多少；主对话/子智能体用量汇总；用量与单价取自 dsh-cost-meter。",
+  "version": "0.8.1",
+  "description": "模型分工省钱版：每轮显示本轮所有模型（含子智能体）与用量；用量与单价取自 dsh-cost-meter。",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
