@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-division",
-  "version": "0.7.0",
-  "description": "模型分工省钱版：只在主对话显示；子智能体模型与用量汇总进主对话面板；用量与单价取自 dsh-cost-meter。",
+  "version": "0.7.1",
+  "description": "模型分工省钱版：只在主对话显示；子智能体用量汇入主面板；新增每轮账单 API；用量与单价取自 dsh-cost-meter。",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -16,11 +16,7 @@
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-local",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-slots"
-      ]
+      "inject": ["@deepseek-ai/dsh-client-local", "@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-slots"]
     }
   },
   "scripts": { "test": "node --test lib/test/*.test.js" },
