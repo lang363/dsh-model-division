@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-division",
-  "version": "0.6.0",
-  "description": "模型分工（省钱版）：用量与单价直接取自 dsh-cost-meter；任务分级后再决定是否分工。",
+  "version": "0.6.1",
+  "description": "模型分工（省钱版）：精简面板（配置/用量双页）；用量与单价取自 dsh-cost-meter。",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
