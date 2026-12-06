@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-division",
-  "version": "0.5.0",
-  "description": "模型分工（省钱版）：贵模型定标准、便宜模型执行；右上角实时模型用量小窗；价格接 dsh-cost-meter，报表按会话/子会话真实 usage 拆分。",
+  "version": "0.5.1",
+  "description": "模型分工（省钱版）：贵模型定标准、便宜模型执行；会话头部右上角实时模型用量；价格接 dsh-cost-meter，报表按会话/子会话拆分。",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
