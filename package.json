@@ -1,6 +1,6 @@
 {
   "name": "dsh-model-division",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "模型分工（省钱版）：贵模型定标准、便宜模型执行；价格接 dsh-cost-meter，账单接宿主 tokenMeter，报表按对话隔离。",
   "type": "module",
   "main": "./lib/index.js",
